@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Fundamentals Roadmap Portal</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Premium Theme Variables */
+    :root {
+      --bg: #0b1020;
+      --bg-card: #111827;
+      --bg-card-hover: #1e293b;
+      --accent: #22c55e;
+      --accent-glow: rgba(34, 197, 94, 0.2);
+      --text: #f9fafb;
+      --text-secondary: #94a3b8;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.15);
+      --border-focus: rgba(34, 197, 94, 0.4);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    /* Base Styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* App Layout */
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-h: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 12px;
+      color: var(--accent);
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+    }
+
+    .header-title h1 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(to right, #ffffff, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-grow: 1;
+      justify-content: flex-end;
+      max-width: 600px;
+    }
+
+    /* Search Container */
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 2.5rem 0.6rem 2.5rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.15);
+      background: rgba(17, 24, 39, 0.95);
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    /* Overall Progress Pill */
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 10px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .progress-pill span {
+      font-family: var(--font-heading);
+    }
+
+    /* Dashboard Stats */
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      padding: 2rem 2rem 1rem 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    .stat-card.accented::before {
+      background: var(--accent);
+    }
+
+    .stat-info h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-subtext {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .stat-card:hover .stat-icon {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    /* Progress Ring Container */
+    .progress-ring-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+    }
+
+    .progress-ring-svg {
+      transform: rotate(-90deg);
+      width: 72px;
+      height: 72px;
+    }
+
+    .progress-ring-circle-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.03);
+      stroke-width: 6;
+    }
+
+    .progress-ring-circle {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 0 4px var(--accent-glow));
+    }
+
+    .progress-ring-text {
+      position: absolute;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Control Toolbar */
+    .control-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .actions-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: rgba(17, 24, 39, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.2);
+      color: var(--accent);
+    }
+
+    .btn-success:hover {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+
+    /* Main Grid Split */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 2rem;
+      padding: 1.5rem 2rem 3rem 2rem;
+      align-items: start;
+    }
+
+    /* Roadmap Area */
+    .roadmap-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Phase Section */
+    .phase-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.4) 0%, rgba(11, 16, 32, 0.4) 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .phase-header {
+      padding: 0.5rem 0.5rem 0.25rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .phase-badge {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .phase-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Accordion / Subject Card */
+    .subject-accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .subject-accordion:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.8);
+    }
+
+    .subject-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .subject-summary {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-grow: 1;
+    }
+
+    .subject-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .subject-accordion:hover .subject-icon-box {
+      border-color: var(--border-hover);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .subject-info-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .subject-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .subject-name {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mastered-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    .subject-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .subject-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-left: auto;
+      padding-right: 1rem;
+      flex-shrink: 0;
+    }
+
+    .subject-progress-text {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .subject-progress-text.completed {
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.05);
+      border-color: rgba(34, 197, 94, 0.15);
+    }
+
+    .chevron-icon {
+      color: var(--text-secondary);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Accordion Animation Mechanics */
+    .subject-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .subject-accordion.expanded .subject-content {
+      grid-template-rows: 1fr;
+    }
+
+    .subject-accordion.expanded .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .subject-content-inner {
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      background: rgba(15, 23, 42, 0.15);
+    }
+
+    /* Subject Content Inner Elements */
+    .subject-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Resource Panel */
+    .resources-section {
+      background: rgba(17, 24, 39, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .resources-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .resources-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .resource-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Topics Container */
+    .topics-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .category-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .category-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #818cf8;
+      border-left: 2px solid #818cf8;
+      padding-left: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    /* Custom Checkbox / Topic Item */
+    .topic-item {
+      background: rgba(17, 24, 39, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .topic-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .topic-checkbox-wrapper {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .topic-checkbox-input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .topic-checkbox-custom {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 18px;
+      width: 18px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+    }
+
+    .topic-item:hover .topic-checkbox-custom {
+      border-color: var(--text-secondary);
+    }
+
+    .topic-checkbox-input:checked ~ .topic-checkbox-custom {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #0b1020;
+    }
+
+    .topic-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      transition: all 0.2s ease;
+      word-break: break-word;
+    }
+
+    .topic-checkbox-input:checked ~ .topic-text {
+      color: var(--text-secondary);
+      text-decoration: line-through rgba(148, 163, 184, 0.4);
+    }
+
+    /* Study Planner Sidebar */
+    .study-planner-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 96px; /* Header height + spacing */
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sidebar-header svg {
+      color: #818cf8;
+    }
+
+    .planner-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .timeline-month {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .timeline-month:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: -16px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .month-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #818cf8;
+      box-shadow: 0 0 8px #818cf8;
+      z-index: 1;
+      margin-left: 7px;
+    }
+
+    .month-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #818cf8;
+    }
+
+    .month-subjects {
+      padding-left: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .planner-subject-row {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: all 0.2s ease;
+    }
+
+    .planner-subject-row:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .planner-subject-name-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .planner-subject-check {
+      color: var(--accent);
+      display: none;
+    }
+
+    .planner-subject-row.completed .planner-subject-check {
+      display: inline-block;
+    }
+
+    .planner-subject-row.completed {
+      background: rgba(34, 197, 94, 0.03);
+      border-color: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+    }
+
+    .planner-progress-bar-bg {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.15rem;
+    }
+
+    .planner-progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Highlight class for matching searches */
+    mark.highlight {
+      background: rgba(34, 197, 94, 0.25);
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 0 0.15rem;
+    }
+
+    /* Flash highlight animation for sidebar clicking redirection */
+    .flash-highlight {
+      animation: flash-glow 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Empty search result container */
+    .empty-search-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3rem;
+      text-align: center;
+      color: var(--text-secondary);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-search-state svg {
+      width: 48px;
+      height: 48px;
+      color: var(--text-secondary);
+      opacity: 0.5;
+    }
+
+    /* Animations */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 5px rgba(34, 197, 94, 0.15);
+        border-color: rgba(34, 197, 94, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+        border-color: rgba(34, 197, 94, 0.6);
+      }
+    }
+
+    @keyframes flash-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        border-color: var(--border);
+      }
+      30% {
+        box-shadow: 0 0 20px 5px rgba(34, 197, 94, 0.4);
+        border-color: var(--accent);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        border-color: var(--border);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .study-planner-sidebar {
+        position: static;
+        margin-top: 1rem;
+      }
+      .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+      .header-right {
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-wrapper {
+        max-width: 100%;
+      }
+      .dashboard-stats {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+      }
+      .main-grid {
+        padding: 1rem;
+        gap: 1rem;
+      }
+      .control-toolbar {
+        padding: 0.5rem 1rem;
+      }
+      .resources-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="header-left">
+        <div class="header-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+        </div>
+        <div class="header-title">
+          <h1>CS Fundamentals Roadmap</h1>
+          <p>Master Computer Science Core Subjects</p>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <div class="search-icon-left">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <input type="text" id="search-input" class="search-input" placeholder="Search topics, subjects, resources...">
+          <span class="search-shortcut">/</span>
+        </div>
+        
+        <!-- Header Progress -->
+        <div class="progress-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-top:-1px"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span id="header-progress-percent">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="dashboard-stats">
+      <!-- Card 1: Overall Progress -->
+      <div class="stat-card accented">
+        <div class="stat-info">
+          <h3>Overall Progress</h3>
+          <div class="stat-value" id="stats-progress-value">0%</div>
+          <div class="stat-subtext" id="stats-progress-ratio">0 of 0 topics</div>
+        </div>
+        <div class="progress-ring-container">
+          <svg class="progress-ring-svg">
+            <circle class="progress-ring-circle-bg" cx="36" cy="36" r="30" />
+            <circle class="progress-ring-circle" id="stats-progress-circle" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+          </svg>
+          <div class="progress-ring-text" id="stats-progress-ring-text">0%</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Completed Topics -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Completed Topics</h3>
+          <div class="stat-value" id="stats-completed-value">0</div>
+          <div class="stat-subtext" id="stats-completed-subtext">0% of total prep</div>
+        </div>
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+      </div>
+
+      <!-- Card 3: Remaining Topics -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Remaining Topics</h3>
+          <div class="stat-value" id="stats-remaining-value">0</div>
+          <div class="stat-subtext">Topics left to review</div>
+        </div>
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+      </div>
+
+      <!-- Card 4: Estimated Completion -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Estimated Prep</h3>
+          <div class="stat-value" id="stats-eta-value">0 hrs</div>
+          <div class="stat-subtext" id="stats-eta-subtext">At 4 hours / day study</div>
+        </div>
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar Quick Actions -->
+    <div class="control-toolbar">
+      <div class="actions-group">
+        <button id="btn-expand-all" class="btn" title="Expand all subject accordions">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6m0-6v6h-6M9 9 3 3m0 6V3h6M15 9l6-6m0 6V3h-6M9 15l-6 6m0-6v6h6"/></svg>
+          Expand All
+        </button>
+        <button id="btn-collapse-all" class="btn" title="Collapse all subject accordions">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-6 6-6-6M18 12l-6 6-6-6"/></svg>
+          Collapse All
+        </button>
+      </div>
+      <div class="actions-group">
+        <button id="btn-mark-all" class="btn btn-success" title="Mark all topics in the entire portal as completed">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Mark All Complete
+        </button>
+        <button id="btn-reset" class="btn btn-danger" title="Reset all progress metrics and checkboxes">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="main-grid">
+      <!-- Roadmap Column -->
+      <section class="roadmap-area" id="roadmap-container">
+        <!-- Dynanically Rendered Content -->
+      </section>
+
+      <!-- Study Planner Sidebar Column -->
+      <aside class="study-planner-sidebar">
+        <div class="sidebar-header">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          <h2>Study Planner</h2>
+        </div>
+        <div class="planner-timeline" id="planner-timeline-container">
+          <!-- Dynamically Rendered Timeline -->
+        </div>
+      </aside>
+    </main>
+
+    <!-- Empty Search State -->
+    <div id="empty-search-state" class="empty-search-state container" style="margin: 0 auto 3rem auto; max-width: 600px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+      <h3>No matches found</h3>
+      <p>We couldn't find any topics, subjects, or resources matching your query. Try searching for something else.</p>
+    </div>
+
+  </div>
+
+  <!-- Roadmap Core Scripts -->
+  <script>
+    /**
+     * CS Fundamentals Roadmap Dataset
+     * Centralized javascript data object representation of all phases and subjects.
+     */
+    const roadmapData = [
+      {
+        id: "phase-1",
+        phaseLabel: "Phase 1",
+        phaseTitle: "Software Engineering & Git",
+        month: "Month 1",
+        subjects: [
+          {
+            id: "software-engineering",
+            title: "Software Engineering",
+            description: "Core concepts of software development life cycles (SDLC), engineering methodologies, and QA testing.",
+            resources: {
+              book: { label: "Sommerville Book", url: "https://www.google.com/search?q=Software+Engineering+by+Sommerville" },
+              youtube: { label: "Neso Academy SE", url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhqJPDXqQe7jYPlFnO1I4C_" },
+              notes: { label: "Agile Cheat Sheet", url: "https://scrumguides.org/scrum-guide.html" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "Software Engineering Basics",
+                  "SDLC",
+                  "Waterfall",
+                  "Agile",
+                  "Scrum",
+                  "Sprint Planning",
+                  "Product Backlog",
+                  "User Stories",
+                  "Kanban",
+                  "Software Testing Basics",
+                  "Unit Testing",
+                  "Integration Testing",
+                  "System Testing",
+                  "CI/CD Concepts"
+                ]
+              }
+            ]
+          },
+          {
+            id: "git-github",
+            title: "Git & GitHub",
+            description: "Version control workflows, branching, commits, merging pipelines, and GitHub infrastructure.",
+            resources: {
+              book: { label: "Git Official Docs", url: "https://git-scm.com/doc" },
+              youtube: { label: "Kunal Kushwaha Git", url: "https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ" },
+              notes: { label: "Git Command Sheet", url: "https://training.github.com/downloads/github-git-cheat-sheet.pdf" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "Git Basics",
+                  "Repository",
+                  "Commit",
+                  "Branch",
+                  "Merge",
+                  "Rebase",
+                  "Pull Request",
+                  "GitHub Workflow",
+                  "GitHub Actions",
+                  "Version Control"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-2",
+        phaseLabel: "Phase 2",
+        phaseTitle: "Operating Systems",
+        month: "Month 1",
+        subjects: [
+          {
+            id: "operating-systems",
+            title: "Operating Systems",
+            description: "Kernel states, CPU scheduling algorithms, synchronization primitives, memory virtualization, and file systems.",
+            resources: {
+              book: { label: "OSTEP Textbook", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/" },
+              youtube: { label: "Neso Academy OS", url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O" },
+              notes: { label: "OS Revision Guide", url: "https://github.com/tuhinsuman/OS-Notes" }
+            },
+            topics: [
+              {
+                category: "Basics",
+                items: [
+                  "Operating System Introduction",
+                  "Types of Operating System",
+                  "Batch OS",
+                  "Multiprogramming",
+                  "Multitasking",
+                  "Multiprocessing",
+                  "Real-Time OS",
+                  "Distributed OS",
+                  "Clustered OS",
+                  "Embedded OS"
+                ]
+              },
+              {
+                category: "Process Management",
+                items: [
+                  "Process",
+                  "Program",
+                  "Thread",
+                  "Process States",
+                  "PCB",
+                  "Context Switching",
+                  "User Mode",
+                  "Kernel Mode",
+                  "Scheduling Queues",
+                  "FCFS",
+                  "SJF",
+                  "SRTF",
+                  "RR",
+                  "HRRN",
+                  "Priority Scheduling",
+                  "MLQ"
+                ]
+              },
+              {
+                category: "Synchronization",
+                items: [
+                  "Critical Section",
+                  "Semaphores",
+                  "Producer Consumer",
+                  "Deadlock",
+                  "Banker's Algorithm",
+                  "Starvation",
+                  "Aging"
+                ]
+              },
+              {
+                category: "Memory Management",
+                items: [
+                  "Paging",
+                  "Segmentation",
+                  "Virtual Memory",
+                  "Page Fault",
+                  "FIFO",
+                  "LRU",
+                  "Optimal",
+                  "Thrashing",
+                  "Belady's Anomaly"
+                ]
+              },
+              {
+                category: "File Systems",
+                items: [
+                  "FCB",
+                  "ACL",
+                  "Journaling",
+                  "Backup",
+                  "Recovery"
+                ]
+              },
+              {
+                category: "IPC",
+                items: [
+                  "Shared Memory",
+                  "Message Passing",
+                  "Signals"
+                ]
+              },
+              {
+                category: "Advanced",
+                items: [
+                  "Cache Mapping",
+                  "Virtual Machines",
+                  "Hypervisors",
+                  "NFS",
+                  "Thread Safety",
+                  "Containers",
+                  "Microkernel"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-3",
+        phaseLabel: "Phase 3",
+        phaseTitle: "Computer Networks",
+        month: "Month 2",
+        subjects: [
+          {
+            id: "computer-networks",
+            title: "Computer Networks",
+            description: "OSI architecture layers, core protocols, routing and switching logic, and network infrastructure.",
+            resources: {
+              book: { label: "Kurose & Ross Book", url: "https://www.google.com/search?q=Computer+Networking+A+Top+Down+Approach" },
+              youtube: { label: "Practical Networking", url: "https://www.youtube.com/@PracticalNetworking" },
+              notes: { label: "CN Quick Sheet", url: "https://github.com/tuhinsuman/CN-Notes" }
+            },
+            topics: [
+              {
+                category: "Fundamentals",
+                items: [
+                  "Types of Networks",
+                  "Topologies",
+                  "Network Devices"
+                ]
+              },
+              {
+                category: "Models",
+                items: [
+                  "OSI Model",
+                  "TCP/IP Model",
+                  "Layer Comparison"
+                ]
+              },
+              {
+                category: "Protocols",
+                items: [
+                  "HTTP",
+                  "HTTPS",
+                  "FTP",
+                  "SMTP",
+                  "DNS",
+                  "DHCP",
+                  "SNMP"
+                ]
+              },
+              {
+                category: "IP Addressing",
+                items: [
+                  "IPv4",
+                  "IPv6",
+                  "Subnetting",
+                  "CIDR",
+                  "NAT"
+                ]
+              },
+              {
+                category: "Routing",
+                items: [
+                  "RIP",
+                  "OSPF",
+                  "EIGRP",
+                  "BGP"
+                ]
+              },
+              {
+                category: "Switching",
+                items: [
+                  "VLAN",
+                  "STP",
+                  "Ethernet"
+                ]
+              },
+              {
+                category: "Security",
+                items: [
+                  "Firewall",
+                  "IDS",
+                  "IPS",
+                  "VPN",
+                  "PKI",
+                  "TLS/SSL"
+                ]
+              },
+              {
+                category: "Advanced",
+                items: [
+                  "CDN",
+                  "SDN",
+                  "Load Balancing",
+                  "Virtualization"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-4",
+        phaseLabel: "Phase 4",
+        phaseTitle: "Database Management Systems",
+        month: "Month 2",
+        subjects: [
+          {
+            id: "dbms",
+            title: "DBMS",
+            description: "Relational modeling, SQL dialects, functional dependencies, ACID compliance, transactions, and indexing structures.",
+            resources: {
+              book: { label: "Korth Book", url: "https://www.db-book.com/" },
+              youtube: { label: "CMU Database Systems", url: "https://www.youtube.com/playlist?list=PLSE8ODhjFxmaN4iJskZAS0TaH8fb7G7sZ" },
+              notes: { label: "SQL Cheat Sheet", url: "https://github.com/enlightened-r/SQL-Cheat-Sheet" }
+            },
+            topics: [
+              {
+                category: "Basics",
+                items: [
+                  "DBMS",
+                  "Database Architecture",
+                  "Data Models"
+                ]
+              },
+              {
+                category: "ER Modeling",
+                items: [
+                  "Entities",
+                  "Attributes",
+                  "Relationships",
+                  "ER Diagram"
+                ]
+              },
+              {
+                category: "Relational Model",
+                items: [
+                  "Keys",
+                  "Functional Dependency",
+                  "Closure",
+                  "Armstrong Axioms"
+                ]
+              },
+              {
+                category: "Normalization",
+                items: [
+                  "1NF",
+                  "2NF",
+                  "3NF",
+                  "BCNF"
+                ]
+              },
+              {
+                category: "SQL",
+                items: [
+                  "Joins",
+                  "Subqueries",
+                  "Views",
+                  "Materialized Views",
+                  "Aggregates",
+                  "Query Optimization"
+                ]
+              },
+              {
+                category: "Transactions",
+                items: [
+                  "ACID",
+                  "CAP",
+                  "Locks",
+                  "Deadlocks",
+                  "Isolation Levels",
+                  "Serializability"
+                ]
+              },
+              {
+                category: "NoSQL",
+                items: [
+                  "MongoDB",
+                  "Graph DB",
+                  "Sharding",
+                  "Partitioning"
+                ]
+              },
+              {
+                category: "Indexing",
+                items: [
+                  "B Trees",
+                  "B+ Trees",
+                  "Hash Indexes"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-5",
+        phaseLabel: "Phase 5",
+        phaseTitle: "COA & Compiler Design",
+        month: "Month 3",
+        subjects: [
+          {
+            id: "computer-organization",
+            title: "Computer Organization & Architecture",
+            description: "Number representations, basic CPU registers, execution pipeline architectures, mapping caches, and hazard resolution.",
+            resources: {
+              book: { label: "Patterson Book", url: "https://www.google.com/search?q=Computer+Organization+and+Design+Patterson+Hennessy" },
+              youtube: { label: "Gate Smashers COA", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oAXGrX" },
+              notes: { label: "COA Notes", url: "https://github.com/topics/computer-organization-notes" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "Number Systems",
+                  "Boolean Algebra",
+                  "CPU Architecture",
+                  "Registers",
+                  "ALU",
+                  "Instruction Cycle",
+                  "Addressing Modes",
+                  "Cache Memory",
+                  "Direct Mapping",
+                  "Associative Mapping",
+                  "Pipelining",
+                  "Hazards"
+                ]
+              }
+            ]
+          },
+          {
+            id: "compiler-design",
+            title: "Compiler Design",
+            description: "Parsing strategies, abstract syntax compilation trees, optimization steps, and native code generators.",
+            resources: {
+              book: { label: "Dragon Book", url: "https://www.google.com/search?q=Compilers+Principles+Techniques+and+Tools" },
+              youtube: { label: "Gate Smashers CD", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSI5Y8ghyD-U92fdz1F" },
+              notes: { label: "CD Quick Reference", url: "https://github.com/topics/compiler-design-notes" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "Lexical Analysis",
+                  "Parsing",
+                  "Syntax Trees",
+                  "Semantic Analysis",
+                  "Intermediate Code",
+                  "Optimization",
+                  "Code Generation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-6",
+        phaseLabel: "Phase 6",
+        phaseTitle: "Cloud, DevOps & Security",
+        month: "Month 4",
+        subjects: [
+          {
+            id: "cloud-computing",
+            title: "Cloud Computing",
+            description: "Infrastructure virtualization models, serverless functions, orchestration basics, and public cloud security frameworks.",
+            resources: {
+              book: { label: "AWS Study Guide", url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" },
+              youtube: { label: "freeCodeCamp AWS", url: "https://www.youtube.com/watch?v=SOTamWGuqXs" },
+              notes: { label: "Cloud Cheat Sheet", url: "https://github.com/ashishpatel26/AWS-Cloud-Practitioner-Cheat-Sheet" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "IaaS",
+                  "PaaS",
+                  "SaaS",
+                  "Virtualization",
+                  "Containers",
+                  "Kubernetes",
+                  "Serverless",
+                  "Cloud Security"
+                ]
+              }
+            ]
+          },
+          {
+            id: "devops",
+            title: "DevOps",
+            description: "Automation build servers, containerization runtimes, delivery pipelines, cluster management, and logs monitoring.",
+            resources: {
+              book: { label: "The DevOps Handbook", url: "https://itrevolution.com/book/the-devops-handbook/" },
+              youtube: { label: "TechWorld with Nana", url: "https://www.youtube.com/@TechWorldwithNana" },
+              notes: { label: "Docker Cheat Sheet", url: "https://github.com/wsargent/docker-cheat-sheet" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "CI/CD",
+                  "Docker",
+                  "Kubernetes",
+                  "Jenkins",
+                  "GitHub Actions",
+                  "Monitoring",
+                  "Logging"
+                ]
+              }
+            ]
+          },
+          {
+            id: "cyber-security",
+            title: "Cyber Security",
+            description: "Encryption standards, secure authentication/authorization, secure software coding practices, and OWASP vulnerability scans.",
+            resources: {
+              book: { label: "Web Hacker's Book", url: "https://www.google.com/search?q=Web+Application+Hacker+Handbook" },
+              youtube: { label: "TryHackMe Channel", url: "https://www.youtube.com/@TryHackMe" },
+              notes: { label: "OWASP Top 10 Cheat", url: "https://owasp.org/www-project-top-ten/" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "CIA Triad",
+                  "Authentication",
+                  "Authorization",
+                  "Encryption",
+                  "Hashing",
+                  "OWASP Top 10",
+                  "XSS",
+                  "SQL Injection",
+                  "CSRF",
+                  "Secure Coding"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-7",
+        phaseLabel: "Phase 7",
+        phaseTitle: "AI, GenAI & Data Analytics",
+        month: "Month 5",
+        subjects: [
+          {
+            id: "ai-genai",
+            title: "AI & GenAI",
+            description: "Neural network mechanisms, large transformer models, vector search, RAG pipelines, and agent structures.",
+            resources: {
+              book: { label: "Hands-on ML Book", url: "https://www.google.com/search?q=Hands-On+Machine+Learning+Aurelien+Geron" },
+              youtube: { label: "DeepLearning.AI", url: "https://www.deeplearning.ai/" },
+              notes: { label: "Generative AI Guide", url: "https://github.com/microsoft/generative-ai-for-beginners" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "AI",
+                  "ML",
+                  "Deep Learning",
+                  "Neural Networks",
+                  "Transformers",
+                  "LLMs",
+                  "Prompt Engineering",
+                  "RAG",
+                  "Fine Tuning",
+                  "Agents"
+                ]
+              }
+            ]
+          },
+          {
+            id: "data-analytics",
+            title: "Data Analytics",
+            description: "Cleaning messy raw data, key performance visualizations, dashboard design logic, and business metrics tracking.",
+            resources: {
+              book: { label: "Python Data Book", url: "https://wesmckinney.com/book/" },
+              youtube: { label: "Alex the Analyst", url: "https://www.youtube.com/@AlexTheAnalyst" },
+              notes: { label: "SQL for Analytics", url: "https://github.com/topics/data-analysis-notes" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "Data Cleaning",
+                  "Data Visualization",
+                  "Dashboards",
+                  "KPIs",
+                  "SQL Analytics",
+                  "Power BI Basics"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-8",
+        phaseLabel: "Phase 8",
+        phaseTitle: "Interview Preparation",
+        month: "Month 5",
+        subjects: [
+          {
+            id: "interview-prep",
+            title: "Interview Preparation",
+            description: "Final core subject review, object-oriented concepts, advanced SQL joins, and system design mockups.",
+            resources: {
+              book: { label: "CTCI Textbook", url: "https://www.crackingthecodinginterview.com/" },
+              youtube: { label: "NeetCode Channel", url: "https://neetcode.io/" },
+              notes: { label: "System Design Primer", url: "https://github.com/donnemartin/system-design-primer" }
+            },
+            topics: [
+              {
+                category: null,
+                items: [
+                  "OS Revision",
+                  "DBMS Revision",
+                  "CN Revision",
+                  "OOP Revision",
+                  "SQL Revision",
+                  "System Design Basics"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Study Planner schedule mapping Months to list of subject ids
+    const studyPlannerData = [
+      { month: "Month 1", subjects: ["software-engineering", "git-github", "operating-systems"] },
+      { month: "Month 2", subjects: ["computer-networks", "dbms"] },
+      { month: "Month 3", subjects: ["computer-organization", "compiler-design"] },
+      { month: "Month 4", subjects: ["cloud-computing", "devops", "cyber-security"] },
+      { month: "Month 5", subjects: ["ai-genai", "data-analytics", "interview-prep"] }
+    ];
+
+    // LocalStorage key name
+    const LOCAL_STORAGE_KEY = "cs_roadmap_progress";
+
+    // Application state store
+    let progressState = {};
+    let activeSearchQuery = "";
+
+    // DOM Elements Cache
+    const roadmapContainer = document.getElementById("roadmap-container");
+    const plannerContainer = document.getElementById("planner-timeline-container");
+    const searchInput = document.getElementById("search-input");
+    const emptySearchState = document.getElementById("empty-search-state");
+    
+    // Stats elements
+    const statsProgressValue = document.getElementById("stats-progress-value");
+    const statsProgressRatio = document.getElementById("stats-progress-ratio");
+    const statsProgressCircle = document.getElementById("stats-progress-circle");
+    const statsProgressRingText = document.getElementById("stats-progress-ring-text");
+    
+    const statsCompletedValue = document.getElementById("stats-completed-value");
+    const statsCompletedSubtext = document.getElementById("stats-completed-subtext");
+    const statsRemainingValue = document.getElementById("stats-remaining-value");
+    const statsEtaValue = document.getElementById("stats-eta-value");
+    const statsEtaSubtext = document.getElementById("stats-eta-subtext");
+    
+    const headerProgressPercent = document.getElementById("header-progress-percent");
+
+    // Toolbar Action Buttons
+    const btnExpandAll = document.getElementById("btn-expand-all");
+    const btnCollapseAll = document.getElementById("btn-collapse-all");
+    const btnMarkAll = document.getElementById("btn-mark-all");
+    const btnReset = document.getElementById("btn-reset");
+
+    /**
+     * Initialize the application
+     */
+    function init() {
+      loadProgress();
+      renderRoadmap();
+      renderStudyPlanner();
+      updateAllStats();
+      setupEventListeners();
+    }
+
+    /**
+     * Loads user checkboxes progress state from localStorage
+     */
+    function loadProgress() {
+      try {
+        const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+        progressState = stored ? JSON.parse(stored) : {};
+      } catch (err) {
+        console.error("Could not load from localStorage", err);
+        progressState = {};
+      }
+    }
+
+    /**
+     * Save user checkboxes progress state to localStorage
+     */
+    function saveProgress() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(progressState));
+      } catch (err) {
+        console.error("Could not save to localStorage", err);
+      }
+    }
+
+    /**
+     * Compute total topics count and completed count
+     */
+    function getProgressMetrics() {
+      let total = 0;
+      let completed = 0;
+
+      roadmapData.forEach(phase => {
+        phase.subjects.forEach(subject => {
+          subject.topics.forEach(cat => {
+            cat.items.forEach((topic, idx) => {
+              total++;
+              const topicKey = `${subject.id}:${idx}:${topic}`;
+              if (progressState[topicKey]) {
+                completed++;
+              }
+            });
+          });
+        });
+      });
+
+      return { total, completed };
+    }
+
+    /**
+     * Returns how many topics are completed inside a specific subject
+     */
+    function getSubjectMetrics(subject) {
+      let total = 0;
+      let completed = 0;
+
+      subject.topics.forEach(cat => {
+        cat.items.forEach((topic, idx) => {
+          total++;
+          const topicKey = `${subject.id}:${idx}:${topic}`;
+          if (progressState[topicKey]) {
+            completed++;
+          }
+        });
+      });
+
+      return { total, completed, isMastered: total > 0 && total === completed };
+    }
+
+    /**
+     * Update Dashboard Statistics Cards
+     */
+    function updateAllStats() {
+      const { total, completed } = getProgressMetrics();
+      const remaining = total - completed;
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+      
+      // 1. Overall Progress Card & Header
+      statsProgressValue.textContent = `${percent}%`;
+      statsProgressRingText.textContent = `${percent}%`;
+      statsProgressRatio.textContent = `${completed} of ${total} topics`;
+      headerProgressPercent.textContent = `${percent}%`;
+
+      // Animate progress circle ring
+      // Circumference of r=30 circle: 2 * PI * r = 188.495
+      const circumference = 188.5;
+      const offset = circumference - (percent / 100) * circumference;
+      statsProgressCircle.style.strokeDashoffset = offset;
+
+      // 2. Completed Topics Card
+      statsCompletedValue.textContent = completed;
+      statsCompletedSubtext.textContent = `${percent}% of total prep`;
+
+      // 3. Remaining Topics Card
+      statsRemainingValue.textContent = remaining;
+
+      // 4. Estimated prep card: average 3 hrs per topic, study 4h/day
+      const prepHoursRemaining = remaining * 3;
+      const daysRemaining = Math.ceil(prepHoursRemaining / 4);
+      statsEtaValue.textContent = `${prepHoursRemaining} hrs`;
+      statsEtaSubtext.textContent = remaining > 0 ? `~${daysRemaining} days (at 4h/day)` : "Goal Achieved! 🎉";
+
+      // Dynamically update mastered badges and subject progress ratios
+      roadmapData.forEach(phase => {
+        phase.subjects.forEach(subject => {
+          const metrics = getSubjectMetrics(subject);
+          const accordionEl = document.getElementById(`accordion-${subject.id}`);
+          if (accordionEl) {
+            // Update completion fraction text
+            const progressTextEl = accordionEl.querySelector(".subject-progress-text");
+            if (progressTextEl) {
+              progressTextEl.textContent = `${metrics.completed}/${metrics.total}`;
+              if (metrics.isMastered) {
+                progressTextEl.classList.add("completed");
+              } else {
+                progressTextEl.classList.remove("completed");
+              }
+            }
+
+            // Update Mastered Badge
+            const badgeEl = accordionEl.querySelector(".mastered-badge");
+            if (badgeEl) {
+              badgeEl.style.display = metrics.isMastered ? "inline-flex" : "none";
+            }
+          }
+
+          // Update corresponding Study Planner row progress
+          const plannerRow = document.getElementById(`planner-row-${subject.id}`);
+          if (plannerRow) {
+            const rowPercent = metrics.total > 0 ? Math.round((metrics.completed / metrics.total) * 100) : 0;
+            const barFill = plannerRow.querySelector(".planner-progress-bar-fill");
+            if (barFill) {
+              barFill.style.width = `${rowPercent}%`;
+            }
+            if (metrics.isMastered) {
+              plannerRow.classList.add("completed");
+            } else {
+              plannerRow.classList.remove("completed");
+            }
+          }
+        });
+      });
+    }
+
+    /**
+     * Generates a unique key for escaping HTML strings
+     */
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    /**
+     * Highlights search matches inside raw text
+     */
+    function highlightSearchMatches(text, query) {
+      if (!query) return escapeHtml(text);
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, "gi");
+      const escapedText = escapeHtml(text);
+      // We perform replacement on escaped text safely
+      return escapedText.replace(regex, `<mark class="highlight">$1</mark>`);
+    }
+
+    /**
+     * Render the core Roadmap structure
+     */
+    function renderRoadmap() {
+      roadmapContainer.innerHTML = "";
+
+      roadmapData.forEach(phase => {
+        // Create Phase Section Wrapper
+        const phaseSection = document.createElement("div");
+        phaseSection.className = "phase-card";
+        phaseSection.id = `phase-${phase.id}`;
+
+        // Header for Phase
+        const phaseHeader = document.createElement("div");
+        phaseHeader.className = "phase-header";
+        phaseHeader.innerHTML = `
+          <span class="phase-badge">${phase.phaseLabel}</span>
+          <span class="phase-title">${phase.phaseTitle}</span>
+        `;
+        phaseSection.appendChild(phaseHeader);
+
+        // Subject Accordions
+        phase.subjects.forEach(subject => {
+          const metrics = getSubjectMetrics(subject);
+          
+          const accordion = document.createElement("div");
+          accordion.className = "subject-accordion";
+          accordion.id = `accordion-${subject.id}`;
+
+          // Trigger header
+          const trigger = document.createElement("button");
+          trigger.className = "subject-trigger";
+          trigger.type = "button";
+          trigger.setAttribute("aria-expanded", "false");
+          
+          // Custom beautiful SVG icons for each subject for premium design
+          const subjectIconSvg = getSubjectIconSvg(subject.id);
+
+          trigger.innerHTML = `
+            <div class="subject-summary">
+              <div class="subject-icon-box">
+                ${subjectIconSvg}
+              </div>
+              <div class="subject-info-text">
+                <div class="subject-title-line">
+                  <span class="subject-name" data-raw-text="${subject.title}">${highlightSearchMatches(subject.title, activeSearchQuery)}</span>
+                  <span class="mastered-badge" style="display: ${metrics.isMastered ? 'inline-flex' : 'none'}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-top:-1px"><polyline points="20 6 9 17 4 12"/></svg>
+                    Mastered
+                  </span>
+                </div>
+                <span class="subject-desc" data-raw-text="${subject.description}">${highlightSearchMatches(subject.description, activeSearchQuery)}</span>
+              </div>
+            </div>
+            <div class="subject-meta">
+              <span class="subject-progress-text ${metrics.isMastered ? 'completed' : ''}">${metrics.completed}/${metrics.total}</span>
+              <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          `;
+
+          // Accordion collapsible content
+          const content = document.createElement("div");
+          content.className = "subject-content";
+
+          const inner = document.createElement("div");
+          inner.className = "subject-content-inner";
+
+          const body = document.createElement("div");
+          body.className = "subject-body";
+
+          // 1. Resources Bar
+          const resourcesBar = document.createElement("div");
+          resourcesBar.className = "resources-section";
+          resourcesBar.innerHTML = `
+            <div class="resources-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+              Resources
+            </div>
+            <div class="resources-links">
+              <a href="${subject.resources.book.url}" target="_blank" class="resource-btn" title="Open designated book/documentation">
+                <span>📘</span>
+                <span data-raw-text="${subject.resources.book.label}">${highlightSearchMatches(subject.resources.book.label, activeSearchQuery)}</span>
+              </a>
+              <a href="${subject.resources.youtube.url}" target="_blank" class="resource-btn" title="Open video learning resources">
+                <span>🎥</span>
+                <span data-raw-text="${subject.resources.youtube.label}">${highlightSearchMatches(subject.resources.youtube.label, activeSearchQuery)}</span>
+              </a>
+              <a href="${subject.resources.notes.url}" target="_blank" class="resource-btn" title="Open revision files or cheat sheets">
+                <span>📝</span>
+                <span data-raw-text="${subject.resources.notes.label}">${highlightSearchMatches(subject.resources.notes.label, activeSearchQuery)}</span>
+              </a>
+            </div>
+          `;
+          body.appendChild(resourcesBar);
+
+          // 2. Topics List Container
+          const topicsContainer = document.createElement("div");
+          topicsContainer.className = "topics-container";
+
+          subject.topics.forEach(cat => {
+            const catGroup = document.createElement("div");
+            catGroup.className = "category-group";
+
+            if (cat.category) {
+              const catTitle = document.createElement("div");
+              catTitle.className = "category-title";
+              catTitle.innerHTML = `<span data-raw-text="${cat.category}">${highlightSearchMatches(cat.category, activeSearchQuery)}</span>`;
+              catGroup.appendChild(catTitle);
+            }
+
+            const topicsGrid = document.createElement("div");
+            topicsGrid.className = "topics-grid";
+
+            cat.items.forEach((topic, idx) => {
+              const topicKey = `${subject.id}:${idx}:${topic}`;
+              const isChecked = !!progressState[topicKey];
+
+              const topicItem = document.createElement("label");
+              topicItem.className = "topic-item";
+              topicItem.setAttribute("for", `check-${subject.id}-${idx}`);
+
+              topicItem.innerHTML = `
+                <div class="topic-checkbox-wrapper">
+                  <input type="checkbox" id="check-${subject.id}-${idx}" data-topic-key="${topicKey}" class="topic-checkbox-input" ${isChecked ? 'checked' : ''}>
+                  <div class="topic-checkbox-custom">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                </div>
+                <span class="topic-text" data-raw-text="${topic}">${highlightSearchMatches(topic, activeSearchQuery)}</span>
+              `;
+
+              // Event listener for progress checkbox changes
+              const checkbox = topicItem.querySelector(".topic-checkbox-input");
+              checkbox.addEventListener("change", function(e) {
+                progressState[topicKey] = e.target.checked;
+                saveProgress();
+                updateAllStats();
+              });
+
+              topicsGrid.appendChild(topicItem);
+            });
+
+            catGroup.appendChild(topicsGrid);
+            topicsContainer.appendChild(catGroup);
+          });
+
+          body.appendChild(topicsContainer);
+          inner.appendChild(body);
+          content.appendChild(inner);
+          accordion.appendChild(trigger);
+          accordion.appendChild(content);
+
+          // Click handler to open/collapse subject accordions
+          trigger.addEventListener("click", () => {
+            toggleAccordion(accordion);
+          });
+
+          phaseSection.appendChild(accordion);
+        });
+
+        roadmapContainer.appendChild(phaseSection);
+      });
+    }
+
+    /**
+     * Render the Study Planner Timeline
+     */
+    function renderStudyPlanner() {
+      plannerContainer.innerHTML = "";
+
+      studyPlannerData.forEach(item => {
+        const monthDiv = document.createElement("div");
+        monthDiv.className = "timeline-month";
+
+        const mHeader = document.createElement("div");
+        mHeader.className = "month-header";
+        mHeader.innerHTML = `
+          <div class="month-bullet"></div>
+          <span class="month-title">${item.month}</span>
+        `;
+        monthDiv.appendChild(mHeader);
+
+        const mSubjects = document.createElement("div");
+        mSubjects.className = "month-subjects";
+
+        item.subjects.forEach(subjectId => {
+          // Find matching subject data in main dataset
+          let subjectObj = null;
+          for (let phase of roadmapData) {
+            const found = phase.subjects.find(s => s.id === subjectId);
+            if (found) {
+              subjectObj = found;
+              break;
+            }
+          }
+
+          if (subjectObj) {
+            const metrics = getSubjectMetrics(subjectObj);
+            const percent = metrics.total > 0 ? Math.round((metrics.completed / metrics.total) * 100) : 0;
+
+            const subRow = document.createElement("div");
+            subRow.className = `planner-subject-row ${metrics.isMastered ? 'completed' : ''}`;
+            subRow.id = `planner-row-${subjectId}`;
+            subRow.title = `Click to navigate to ${subjectObj.title}`;
+
+            subRow.innerHTML = `
+              <div class="planner-subject-name-box">
+                <span>${subjectObj.title}</span>
+                <svg class="planner-subject-check" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="planner-progress-bar-bg">
+                <div class="planner-progress-bar-fill" style="width: ${percent}%"></div>
+              </div>
+            `;
+
+            // Scrolling action to link sidebar items to the accordion
+            subRow.addEventListener("click", () => {
+              scrollToSubject(subjectId);
+            });
+
+            mSubjects.appendChild(subRow);
+          }
+        });
+
+        monthDiv.appendChild(mSubjects);
+        plannerContainer.appendChild(monthDiv);
+      });
+    }
+
+    /**
+     * Toggles an accordion DOM element
+     */
+    function toggleAccordion(accordion, forceState = null) {
+      const isExpanded = accordion.classList.contains("expanded");
+      const trigger = accordion.querySelector(".subject-trigger");
+      
+      const shouldExpand = forceState !== null ? forceState : !isExpanded;
+
+      if (shouldExpand) {
+        accordion.classList.add("expanded");
+        trigger.setAttribute("aria-expanded", "true");
+      } else {
+        accordion.classList.remove("expanded");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    /**
+     * Scroll and highlight a subject accordion
+     */
+    function scrollToSubject(subjectId) {
+      const accordion = document.getElementById(`accordion-${subjectId}`);
+      if (!accordion) return;
+
+      // Expand accordion
+      toggleAccordion(accordion, true);
+
+      // Scroll smoothly
+      accordion.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Apply gorgeous glowing flash animation to catch eyes
+      accordion.classList.remove("flash-highlight");
+      void accordion.offsetWidth; // Trigger reflow
+      accordion.classList.add("flash-highlight");
+      
+      // Clean up class after animation ends
+      setTimeout(() => {
+        accordion.classList.remove("flash-highlight");
+      }, 1600);
+    }
+
+    /**
+     * Setup Event Handlers
+     */
+    function setupEventListeners() {
+      // 1. Search Bar Logic
+      searchInput.addEventListener("input", (e) => {
+        handleSearch(e.target.value);
+      });
+
+      // Quick key binds: Focus search on pressing "/" key
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // 2. Toolbar Expand/Collapse All
+      btnExpandAll.addEventListener("click", () => {
+        const accordions = document.querySelectorAll(".subject-accordion");
+        accordions.forEach(acc => toggleAccordion(acc, true));
+      });
+
+      btnCollapseAll.addEventListener("click", () => {
+        const accordions = document.querySelectorAll(".subject-accordion");
+        accordions.forEach(acc => toggleAccordion(acc, false));
+      });
+
+      // 3. Toolbar Mark All Complete
+      btnMarkAll.addEventListener("click", () => {
+        if (confirm("Are you sure you want to mark all topics across all subjects as completed?")) {
+          setAllProgress(true);
+        }
+      });
+
+      // 4. Toolbar Reset Progress
+      btnReset.addEventListener("click", () => {
+        if (confirm("Are you sure you want to reset all progress? This will clear your checkboxes permanently.")) {
+          setAllProgress(false);
+        }
+      });
+    }
+
+    /**
+     * Marks all checkboxes in the dataset as either completed or uncompleted
+     */
+    function setAllProgress(value) {
+      roadmapData.forEach(phase => {
+        phase.subjects.forEach(subject => {
+          subject.topics.forEach(cat => {
+            cat.items.forEach((topic, idx) => {
+              const topicKey = `${subject.id}:${idx}:${topic}`;
+              if (value) {
+                progressState[topicKey] = true;
+              } else {
+                delete progressState[topicKey];
+              }
+            });
+          });
+        });
+      });
+
+      saveProgress();
+      
+      // Sync checkboxes in DOM
+      const domCheckboxes = document.querySelectorAll(".topic-checkbox-input");
+      domCheckboxes.forEach(cb => {
+        cb.checked = value;
+      });
+
+      updateAllStats();
+    }
+
+    /**
+     * Handle search logic filtering phases, subjects, topics, and resources
+     */
+    function handleSearch(query) {
+      activeSearchQuery = query.trim().toLowerCase();
+      
+      let totalVisiblePhases = 0;
+
+      roadmapData.forEach(phase => {
+        let hasPhaseMatch = false;
+
+        phase.subjects.forEach(subject => {
+          let hasSubjectMatch = false;
+
+          // Check matches in subject title & description
+          if (subject.title.toLowerCase().includes(activeSearchQuery) || 
+              subject.description.toLowerCase().includes(activeSearchQuery)) {
+            hasSubjectMatch = true;
+          }
+
+          // Check matches in resources
+          const r = subject.resources;
+          if (r.book.label.toLowerCase().includes(activeSearchQuery) ||
+              r.youtube.label.toLowerCase().includes(activeSearchQuery) ||
+              r.notes.label.toLowerCase().includes(activeSearchQuery)) {
+            hasSubjectMatch = true;
+          }
+
+          // Check matches in topics
+          subject.topics.forEach(cat => {
+            if (cat.category && cat.category.toLowerCase().includes(activeSearchQuery)) {
+              hasSubjectMatch = true;
+            }
+            cat.items.forEach(topic => {
+              if (topic.toLowerCase().includes(activeSearchQuery)) {
+                hasSubjectMatch = true;
+              }
+            });
+          });
+
+          // Show or hide the subject accordion
+          const accordionEl = document.getElementById(`accordion-${subject.id}`);
+          if (accordionEl) {
+            if (hasSubjectMatch || activeSearchQuery === "") {
+              accordionEl.style.display = "block";
+              hasPhaseMatch = true;
+              
+              // Automatically expand if matching search term
+              if (activeSearchQuery !== "") {
+                toggleAccordion(accordionEl, true);
+              }
+            } else {
+              accordionEl.style.display = "none";
+            }
+          }
+        });
+
+        // Show or hide the whole Phase Card
+        const phaseEl = document.getElementById(`phase-${phase.id}`);
+        if (phaseEl) {
+          if (hasPhaseMatch || activeSearchQuery === "") {
+            phaseEl.style.display = "flex";
+            totalVisiblePhases++;
+          } else {
+            phaseEl.style.display = "none";
+          }
+        }
+      });
+
+      // Handle search terms highlights inside DOM elements without losing checkbox event listeners
+      const elementsToHighlight = document.querySelectorAll("[data-raw-text]");
+      elementsToHighlight.forEach(el => {
+        const raw = el.getAttribute("data-raw-text");
+        el.innerHTML = highlightSearchMatches(raw, activeSearchQuery);
+      });
+
+      // Toggle Empty state card
+      if (totalVisiblePhases === 0 && activeSearchQuery !== "") {
+        emptySearchState.style.display = "flex";
+      } else {
+        emptySearchState.style.display = "none";
+      }
+    }
+
+    /**
+     * Helpers supplying inline SVG icons for premium styling
+     */
+    function getSubjectIconSvg(subjectId) {
+      switch (subjectId) {
+        case "software-engineering":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="9" x2="21" y2="9"/><line x1="9" y1="15" x2="21" y2="15"/></svg>`;
+        case "git-github":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 15V9a4 4 0 0 0-4-4H9"/><path d="M6 9v6"/></svg>`;
+        case "operating-systems":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`;
+        case "computer-networks":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/></svg>`;
+        case "dbms":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>`;
+        case "computer-organization":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 15h3"/><path d="M1 9h3"/><path d="M1 15h3"/></svg>`;
+        case "compiler-design":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`;
+        case "cloud-computing":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.42-1.04-1.21-1.92-2.22-2.5C12.77 7.92 11.63 7.7 10.5 8 8.08 8.64 6.5 10.74 6.5 13.25A4.75 4.75 0 0 0 11 18h6.5Z"/></svg>`;
+        case "devops":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5-1.25-2.5-3.19-2.5-5.5s1-4.25 2.5-5.5M19.5 7.5c1.5 1.25 2.5 3.19 2.5 5.5s-1 4.25-2.5 5.5"/><path d="M22 12H2"/><path d="M12 2v20"/></svg>`;
+        case "cyber-security":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+        case "ai-genai":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 7.54 16.59l-1.08 1.08A2 2 0 0 0 17.04 22H6.96a2 2 0 0 0-1.42-.59l-1.08-1.08A10 10 0 0 1 12 2Z"/><path d="M12 12V2"/><path d="M12 12H2"/><path d="M12 12h10"/><path d="M12 12v10"/><circle cx="12" cy="12" r="3"/></svg>`;
+        case "data-analytics":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m18 17-5-5-4 4-5-5"/></svg>`;
+        case "interview-prep":
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>`;
+        default:
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>`;
+      }
+    }
+
+    // Fire up the portal!
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
